@@ -1,0 +1,201 @@
+/* Map Container & Overlays */
+.cinematic-map-container {
+  width: 100%;
+  height: 100vh;
+  position: relative;
+  background-color: #050505;
+  overflow: hidden;
+}
+
+.map-overlay-gradient {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  background: radial-gradient(circle at center, transparent 20%, rgba(0, 0, 0, 0.4) 100%);
+  z-index: 10;
+  pointer-events: none;
+}
+
+/* Continuous Text / Marquee */
+.text-marquee-container {
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.text-marquee {
+  display: inline-block;
+  animation: marquee 15s linear infinite;
+}
+
+@keyframes marquee {
+  0% {
+    transform: translateX(100%);
+  }
+
+  100% {
+    transform: translateX(-100%);
+  }
+}
+
+/* Floating Animation */
+@keyframes float {
+
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+/* Custom Marker Styles */
+.map-marker {
+  width: 14px;
+  height: 14px;
+  background-color: #D4AF37;
+  /* Gold */
+  border-radius: 50%;
+  cursor: pointer;
+  box-shadow: 0 0 8px rgba(212, 175, 55, 0.5);
+  transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275), opacity 0.3s ease;
+  position: relative;
+  opacity: 0.8;
+}
+
+.map-marker:hover {
+  transform: scale(1.5);
+  background-color: #fff;
+  opacity: 1;
+}
+
+.map-marker::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 100%;
+  height: 100%;
+  background: rgba(212, 175, 55, 0.3);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  animation: pulse-ring 2s infinite;
+  z-index: -1;
+}
+
+@keyframes pulse-ring {
+  0% {
+    width: 100%;
+    height: 100%;
+    opacity: 0.5;
+  }
+
+  100% {
+    width: 250%;
+    height: 250%;
+    opacity: 0;
+  }
+}
+
+.marker-label {
+  position: absolute;
+  top: -30px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(0, 0, 0, 0.8);
+  color: #D4AF37;
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-size: 12px;
+  font-family: 'Inter', sans-serif;
+  white-space: nowrap;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+  font-weight: 500;
+  border: 1px solid rgba(212, 175, 55, 0.3);
+}
+
+.map-marker:hover .marker-label {
+  opacity: 1;
+}
+
+/* Project Card Transitions */
+.project-card {
+  position: absolute;
+  right: 0;
+  top: 0;
+  height: 100%;
+  width: 400px;
+  background: rgba(10, 10, 10, 0.95);
+  border-left: 1px solid rgba(212, 175, 55, 0.2);
+  transform: translateX(100%);
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+  z-index: 20;
+  padding: 40px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  backdrop-filter: blur(10px);
+}
+
+.project-card.active {
+  transform: translateX(0);
+}
+
+/* Connecting Lines (Canvas Overlay) */
+.connections-canvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 15;
+}
+
+/* Mapbox Customization */
+.mapboxgl-popup {
+  z-index: 30;
+}
+
+.mapboxgl-popup-content {
+  background: #111;
+  color: #fff;
+  border: 1px solid #D4AF37;
+  border-radius: 0;
+  padding: 10px;
+}
+
+.mapboxgl-popup-tip {
+  border-top-color: #D4AF37 !important;
+}
+
+/* 3D Model Close Button */
+.close-3d-btn {
+  position: absolute;
+  top: 30px;
+  right: 30px;
+  z-index: 50;
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: white;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+}
+
+.close-3d-btn:hover {
+  background: white;
+  color: black;
+  transform: rotate(90deg);
+}
