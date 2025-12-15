@@ -1,5 +1,8 @@
+<<<<<<< HEAD
 
 
+=======
+>>>>>>> 4578a86 (Update UI components, add loader and cursor, update 3D models)
 ## Run Locally
 
 **Prerequisites:**  Node.js

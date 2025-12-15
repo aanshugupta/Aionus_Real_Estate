@@ -64,6 +64,9 @@ const Gallery: React.FC = () => {
       const track = trackRef.current;
       if (!track) return;
 
+      // Calculate standard scroll length
+      // Because of negative margins, the scrollWidth is less than sum of widths, which is good.
+      // We just need to scroll enough to see the end card.
       const scrollLength = track.scrollWidth - window.innerWidth;
 
       gsap.to(track, {
@@ -73,7 +76,7 @@ const Gallery: React.FC = () => {
           trigger: containerRef.current,
           pin: true,
           scrub: 1,
-          end: "+=4000" // Increased scroll length to accommodate more images
+          end: () => `+=${track.scrollWidth}` // Dynamic end based on content width
         }
       });
 
@@ -110,27 +113,37 @@ const Gallery: React.FC = () => {
 
       <div ref={trackRef} className="flex gap-0 h-full w-max">
         {galleryItems.map((item, i) => (
-          <div key={i} className="relative w-[85vw] md:w-[60vw] h-full overflow-hidden shrink-0 group border-r border-white/10">
-            <div className="absolute inset-0 bg-black/20 group-hover:bg-transparent transition-colors duration-700 z-10" />
-
-            {/* Image with Parallax setup */}
+          <div
+            key={i}
+            className={`
+              relative w-[60vw] md:w-[45vw] h-[80vh] self-center shrink-0 
+              transition-all duration-700 ease-out
+              ${i !== 0 ? '-ml-[15vw] md:-ml-[10vw]' : ''} 
+              hover:!z-50 hover:scale-110 hover:shadow-2xl grayscale hover:grayscale-0
+            `}
+            style={{ zIndex: 10 + i }} // Base z-index stacking
+          >
+            {/* Image */}
             <img
               src={item.src}
               alt={item.title}
-              className="gallery-img w-full h-full object-cover transition-transform duration-[1.5s] ease-out scale-110 group-hover:scale-100"
+              className="w-full h-full object-cover"
             />
 
-            {/* Ad-style Overlay content */}
-            <div className="absolute bottom-0 left-0 w-full p-8 md:p-12 bg-gradient-to-t from-black/90 via-black/40 to-transparent z-20 translate-y-4 group-hover:translate-y-0 transition-transform duration-500">
-              <span className="inline-block px-3 py-1 border border-white/30 text-[10px] uppercase tracking-widest mb-4 backdrop-blur-md text-white/80">{item.tag}</span>
-              <h3 className="text-4xl md:text-5xl font-serif mb-2 text-white">{item.title}</h3>
-              <p className="text-white/70 font-light tracking-wide text-sm uppercase">{item.subtitle}</p>
+            {/* Overlay */}
+            <div className="absolute inset-0 bg-black/40 hover:bg-transparent transition-colors duration-500"></div>
+
+            {/* Text Content */}
+            <div className="absolute bottom-12 left-8 md:left-12 text-white pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity duration-500">
+              <span className="text-xs uppercase tracking-widest border border-white/30 px-3 py-1 mb-4 inline-block">{item.tag}</span>
+              <h3 className="text-4xl font-serif mb-2">{item.title}</h3>
+              <p className="text-sm font-light uppercase tracking-wider opacity-80">{item.subtitle}</p>
             </div>
           </div>
         ))}
 
-        {/* End Card / CTA */}
-        <div className="w-[100vw] md:w-[50vw] h-full flex flex-col items-center justify-center shrink-0 bg-white text-black relative overflow-hidden">
+        {/* End Card */}
+        <div className="w-[100vw] md:w-[60vw] h-full flex flex-col items-center justify-center shrink-0 bg-white text-black relative z-[100]">
           {/* Subtle pattern background */}
           <div className="absolute inset-0 opacity-5" style={{ backgroundImage: 'radial-gradient(circle, #000 1px, transparent 1px)', backgroundSize: '20px 20px' }}></div>
 

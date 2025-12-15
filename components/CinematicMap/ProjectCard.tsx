@@ -65,12 +65,14 @@ const ProjectCard: React.FC<ProjectCardProps> = ({ project, onClose, onView3D })
                         {project.description}
                     </p>
 
-                    <div className="grid grid-cols-2 gap-4 mb-6">
-                        {project.features.map((feat, i) => (
-                            <div key={i} className="text-xs text-white/70 border border-white/10 px-3 py-2 rounded">
-                                {feat}
-                            </div>
-                        ))}
+                    <div className="mb-6 overflow-hidden w-full relative">
+                        <div className="flex gap-4 animate-scroll whitespace-nowrap">
+                            {[...project.features, ...project.features].map((feat, i) => (
+                                <div key={i} className="text-xs text-white/90 border border-white/20 px-4 py-2 rounded-full uppercase tracking-wider bg-white/5">
+                                    {feat}
+                                </div>
+                            ))}
+                        </div>
                     </div>
                 </div>
 

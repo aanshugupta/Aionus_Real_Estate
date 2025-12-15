@@ -65,7 +65,7 @@ const SmartIcon = () => (
     <path className="draw-path" d="M32 48 V 56" />
     <path className="draw-path" d="M24 48 H 40" />
     <path className="draw-path" d="M22 36 C 22 42, 28 48, 28 48 H 36 C 36 48, 42 42, 42 36 C 42 28, 32 24, 32 24 C 32 24, 22 28, 22 36 Z" />
-    
+
     {/* Glow Rays - Animated class 'glow-ray' */}
     <line className="draw-path glow-ray" x1="32" y1="16" x2="32" y2="8" />
     <line className="draw-path glow-ray" x1="48" y1="24" x2="54" y2="20" />
@@ -161,18 +161,35 @@ const Amenities: React.FC = () => {
           <h2 className="text-4xl md:text-5xl font-serif mt-4">Unrivaled Amenities</h2>
         </div>
 
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-x-8 gap-y-16">
+        <div className="relative">
           {amenitiesList.map((item, idx) => {
             const Icon = item.icon;
             return (
-              <div key={idx} className="amenity-card flex flex-col items-center text-center group cursor-default">
-                <div className="mb-6 p-6 rounded-full bg-gray-50 group-hover:bg-black group-hover:text-amber-400 transition-all duration-500 ease-in-out relative">
-                  <div className="opacity-80 group-hover:opacity-100 transition-opacity">
-                    <Icon />
+              <div
+                key={idx}
+                className="amenity-card sticky top-32 mb-12 bg-[#111] border-t border-white/20 p-12 md:p-16 shadow-2xl overflow-hidden group transition-transform duration-500"
+                style={{ top: `${150 + idx * 20}px` }} // Progressive sticky offset
+              >
+                <div className="absolute top-0 right-0 w-64 h-64 bg-amber-500/5 blur-[100px] rounded-full pointer-events-none"></div>
+
+                <div className="flex flex-col md:flex-row items-center justify-between gap-8 md:gap-16 relative z-10">
+                  <div className="flex-1 text-center md:text-left">
+                    <div className="flex items-center justify-center md:justify-start gap-4 mb-6">
+                      <span className="text-4xl text-white/10 font-serif font-bold">0{idx + 1}</span>
+                      <div className="w-12 h-[1px] bg-amber-500"></div>
+                    </div>
+                    <h3 className="text-4xl md:text-6xl font-serif text-white mb-6 group-hover:text-amber-400 transition-colors">{item.name}</h3>
+                    <p className="text-gray-400 font-light max-w-md leading-relaxed">
+                      Experience luxury redefined with our world-class {item.name.toLowerCase()} facilities designed for your comfort.
+                    </p>
+                  </div>
+
+                  <div className="w-48 h-48 md:w-64 md:h-64 flex items-center justify-center bg-black/50 rounded-full border border-white/10 group-hover:scale-110 group-hover:border-amber-500/50 transition-all duration-700">
+                    <div className="text-amber-500 transform scale-150 group-hover:scale-[1.8] transition-transform duration-700">
+                      <Icon />
+                    </div>
                   </div>
                 </div>
-                <h3 className="text-lg font-serif tracking-wide">{item.name}</h3>
-                <div className="w-0 h-[1px] bg-amber-400 mt-4 transition-all duration-500 group-hover:w-12"></div>
               </div>
             );
           })}

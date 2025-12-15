@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useState, useLayoutEffect } from 'react';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import StoryScenes from './components/StoryScenes';
@@ -17,6 +17,8 @@ import Lenis from 'lenis';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import BrochureModal from './components/BrochureModal';
+import Loader from './components/Loader';
+import CustomCursor from './components/CustomCursor';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -60,6 +62,8 @@ const App: React.FC = () => {
 
   return (
     <div className="bg-white min-h-screen selection:bg-black selection:text-white">
+      <CustomCursor />
+
       <BrochureModal />
       <Navbar onNavigate={handleNavigation} />
       <TransitionLayer isActive={isTransitioning} onComplete={handleTransitionComplete} />

@@ -15,46 +15,52 @@ const models = [
     description: "A grand villa design with modern architectural influences.",
     src: "/models/modern_luxury_villa_house_building.glb",
     fallbackSrc: "https://threejs.org/examples/models/gltf/LittlestTokyo.glb",
+    poster: "https://images.unsplash.com/photo-1613490493576-7fde63acd811?q=80&w=1600&auto=format&fit=crop",
     alt: "Luxury Modern Villa 3D Model"
   },
   {
     id: 2,
     title: "Modern Designer House",
     description: "Contemporary two-story home with sleek lines.",
-    src: "/models/modern_luxury_villa_house_building_home.glb",
+    src: "/models/modern_luxury_villa_house_building_with_pool.glb",
     fallbackSrc: "https://threejs.org/examples/models/gltf/LittlestTokyo.glb",
+    poster: "https://images.unsplash.com/photo-1600596542815-e32c14e39f94?q=80&w=1600&auto=format&fit=crop",
     alt: "Modern Designer House 3D Model"
   },
   {
     id: 3,
     title: "Minimalist Bungalow",
     description: "Compact luxury with emphasis on natural light.",
-    src: "/models/modern_luxury_villa_house_building_with_pool.glb",
+    src: "/models/modern_wooden_luxury_villa_house_building_home.glb",
     fallbackSrc: "https://threejs.org/examples/models/gltf/LittlestTokyo.glb",
+    poster: "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?q=80&w=1600&auto=format&fit=crop",
     alt: "Minimalist Bungalow 3D Model"
   },
   {
     id: 4,
     title: "Eco-Friendly Estate",
     description: "Sustainable luxury living with integrated green spaces.",
-    src: "/models/modern_villa_apartment_house_home_building.glb",
+    src: "/models/residential_complex_modern_apartment_building.glb",
     fallbackSrc: "https://threejs.org/examples/models/gltf/LittlestTokyo.glb",
+    poster: "https://images.unsplash.com/photo-1512917774080-9991f1c4c750?q=80&w=1600&auto=format&fit=crop",
     alt: "Eco-Friendly Estate 3D Model"
   },
   {
     id: 5,
     title: "Urban Sky Villa",
     description: "Vertical luxury architecture for the modern metropolis.",
-    src: "/models/modern_wooden_luxury_villa_house_building_home.glb",
+    src: "/models/modern_luxury_villa_house_building.glb", // Reuse Model 1
     fallbackSrc: "https://threejs.org/examples/models/gltf/LittlestTokyo.glb",
+    poster: "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?q=80&w=1600&auto=format&fit=crop",
     alt: "Urban Sky Villa 3D Model"
   },
   {
     id: 6,
     title: "Coastal Retreat",
     description: "Open-plan design maximizing ocean views and breeze.",
-    src: "/models/residential_complex_modern_apartment_building.glb",
+    src: "/models/modern_wooden_luxury_villa_house_building_home.glb", // Reuse Model 3
     fallbackSrc: "https://threejs.org/examples/models/gltf/LittlestTokyo.glb",
+    poster: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&w=1600&auto=format&fit=crop",
     alt: "Coastal Retreat 3D Model"
   }
 ];
@@ -85,6 +91,8 @@ const ModelCard = React.forwardRef<HTMLDivElement, { model: typeof models[0], in
         <ModelViewer
           ref={viewerRef}
           src={currentSrc}
+          poster={model.poster}
+          loading="lazy"
           shadow-intensity="1"
           interaction-prompt="none"
           auto-rotate
@@ -156,9 +164,9 @@ const InteractiveModel: React.FC = () => {
   return (
     <div id="model" ref={containerRef} className="w-full min-h-screen bg-[#111] text-white py-24 relative overflow-hidden">
       {/* Header */}
-      <div className="container mx-auto px-6 mb-20 text-center">
+      <div className="container mx-auto px-6 mb-20 text-center relative z-10">
         <span className="text-xs uppercase tracking-[0.3em] text-gray-400 mb-4 block">Future Living</span>
-        <h2 className="text-4xl md:text-6xl font-serif">Architectural Vision</h2>
+        <h2 className="text-4xl md:text-6xl font-serif text-amber-500">Architectural Vision</h2>
       </div>
 
       {/* Grid */}
@@ -188,6 +196,7 @@ const InteractiveModel: React.FC = () => {
             <div className="w-full md:w-3/4 h-1/2 md:h-full bg-[#222] relative">
               <ModelViewer
                 src={selectedModel.src}
+                poster={selectedModel.poster}
                 shadow-intensity="1"
                 camera-controls
                 auto-rotate

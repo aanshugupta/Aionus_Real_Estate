@@ -21,6 +21,16 @@ const reviews: Review[] = [
     { id: 4, name: "Sarah L.", location: "New York, USA", rating: 5, text: "The Sky Villa Duplex is a masterpiece. Watching the Mumbai sunset from my private pool is a daily ritual I cherish.", date: "Aug 2024" },
     { id: 5, name: "The Kapoor Family", location: "Delhi, India", rating: 5, text: "We wanted a home that offered privacy and luxury for our extended family. The 4 BHK configuration offered exactly that.", date: "Jul 2024" },
     { id: 6, name: "Michael B.", location: "Berlin, Germany", rating: 4, text: "Exceptional design. The smart home integration is the best I've experienced. Truly future-ready living.", date: "Dec 2024" },
+    // Duplicated reviews to demonstrate scrolling
+    { id: 7, name: "Alexander V.", location: "London, UK", rating: 5, text: "AIONUS isn't just a residence; it's a sanctuary. The attention to detail in 'The Sovereign' unit is unlike anything I've seen.", date: "Oct 2024" },
+    { id: 8, name: "Priya & Rahul M.", location: "Mumbai, India", rating: 5, text: "Living at AIONUS has elevated our lifestyle completely. The concierge service is intuitive, anticipating needs we didn't know we had.", date: "Sep 2024" },
+    { id: 9, name: "Jonathan C.", location: "Singapore", rating: 5, text: "As an architect, I am critical of construction quality. AIONUS is flawless. The materials, the finish, the acoustics—everything is perfection.", date: "Nov 2024" },
+    { id: 10, name: "Sarah L.", location: "New York, USA", rating: 5, text: "The Sky Villa Duplex is a masterpiece. Watching the Mumbai sunset from my private pool is a daily ritual I cherish.", date: "Aug 2024" },
+    { id: 11, name: "The Kapoor Family", location: "Delhi, India", rating: 5, text: "We wanted a home that offered privacy and luxury for our extended family.", date: "Jul 2024" },
+    { id: 12, name: "Michael B.", location: "Berlin, Germany", rating: 4, text: "Exceptional design. The smart home integration is the best I've experienced. Truly future-ready living.", date: "Dec 2024" },
+    { id: 13, name: "Emma W.", location: "Sydney, Australia", rating: 5, text: "The infinity pool view is simply breathtaking. I've never seen such a perfect blend of luxury and nature.", date: "Jan 2025" },
+    { id: 14, name: "David K.", location: "Toronto, Canada", rating: 5, text: "Security and privacy were my top concerns. AIONUS exceeds all expectations in this regard.", date: "Feb 2025" },
+    { id: 15, name: "Sofia R.", location: "Madrid, Spain", rating: 5, text: "The interior finishes are world-class. Every corner speaks of elegance.", date: "Mar 2025" },
 ];
 
 const Reviews: React.FC = () => {
@@ -79,6 +89,17 @@ const Reviews: React.FC = () => {
                 onComplete: () => setIsOverlayOpen(false)
             });
         }
+    };
+
+    const handleInquire = () => {
+        closeOverlay();
+        // Wait for overlay close animation to start/finish before scrolling
+        setTimeout(() => {
+            const contactSection = document.getElementById('contact');
+            if (contactSection) {
+                contactSection.scrollIntoView({ behavior: 'smooth' });
+            }
+        }, 300);
     };
 
     return (
@@ -150,7 +171,7 @@ const Reviews: React.FC = () => {
 
                         <div className="text-center mt-20 pb-12">
                             <p className="text-gray-500 mb-6">Join our exclusive community</p>
-                            <button className="px-8 py-4 bg-white text-black text-xs uppercase tracking-[0.2em] hover:bg-gray-200 transition-colors">
+                            <button onClick={handleInquire} className="px-8 py-4 bg-white text-black text-xs uppercase tracking-[0.2em] hover:bg-gray-200 transition-colors">
                                 Inquire for Residence
                             </button>
                         </div>

@@ -140,7 +140,7 @@ const CinematicMap: React.FC = () => {
 
             {/* HUD / Controls */}
             <div className="absolute bottom-8 left-8 z-20 pointer-events-none">
-                <h3 className="text-white/40 text-xs tracking-widest uppercase mb-1">Interactive Map</h3>
+                <h3 className="text-white text-lg tracking-widest uppercase mb-2 font-medium">Interactive Map</h3>
                 <div className="flex gap-2">
                     {projects.map(p => (
                         <div
@@ -152,8 +152,8 @@ const CinematicMap: React.FC = () => {
             </div>
 
             <div className="absolute top-8 left-8 z-20 mix-blend-difference text-white pointer-events-none">
-                <h2 className="text-2xl font-serif">Our Presence</h2>
-                <p className="text-xs opacity-70 tracking-widest uppercase">Select a location</p>
+                <h2 className="text-6xl font-serif mb-2 text-amber-500">Our Presence</h2>
+                <p className="text-sm opacity-90 tracking-widest uppercase font-bold">Select a location to explore</p>
             </div>
 
         </section>
